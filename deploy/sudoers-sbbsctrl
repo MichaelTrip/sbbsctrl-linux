@@ -1,0 +1,7 @@
+# /etc/sudoers.d/sbbsctrl - installed by deploy/install.sh
+# Only these exact commands; do not add wildcards.
+Cmnd_Alias SBBSCTRL = /usr/bin/systemctl start sbbs, \
+                      /usr/bin/systemctl stop sbbs, \
+                      /usr/bin/systemctl restart sbbs, \
+                      /usr/bin/journalctl -u sbbs -o json -n 1000 -f --no-pager
+sbbs ALL=(root) NOPASSWD: SBBSCTRL
