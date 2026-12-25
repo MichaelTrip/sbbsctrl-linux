@@ -29,16 +29,27 @@ The digits 1 to 9 and 0 do the same as F1 to F10. The editor is `$EDITOR`, or `n
 - Debian 13 or similar (the install script uses `apt`), with Python 3.11 or later and paho-mqtt 2.0 or later
 - `sudo` rights for whoever runs the panel, which runs itself as user `sbbs`
 
-## Installing or updating
+## Installing
 
-    rsync -a --delete --exclude .venv --exclude .git ./ server:sbbsctrl-linux/
-    ssh -t server sudo sbbsctrl-linux/deploy/install.sh
+On the BBS server:
+
+    git clone https://github.com/MichaelTrip/sbbsctrl-linux.git
+    cd sbbsctrl-linux
+    sudo deploy/install.sh
 
 The script is safe to repeat. It installs Mosquitto (on 127.0.0.1 only, with a password), writes `[mqtt]` to
 `ctrl/main.ini`, puts the program in `/opt/sbbsctrl` and gives user `sbbs` sudo rights for four exact commands. The
 MQTT password is generated on the server. It is stored in `ctrl/main.ini` (mode 640) and, hashed, in Mosquitto's
 password file. The original `main.ini` is kept as `main.ini.before-sbbsctrl`.
 After the first installation, `sbbs` has to be restarted once.
+
+## Updating
+
+    cd sbbsctrl-linux
+    git pull
+    sudo deploy/install.sh
+
+This does not restart the BBS.
 
 ## Where does the data come from?
 
